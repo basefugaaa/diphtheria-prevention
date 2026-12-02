@@ -1,0 +1,113 @@
+
+/* Основные настройки сайта */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #faf6ff;
+  color: #352b42;
+  line-height: 1.6;
+}
+
+/* Верхняя часть сайта */
+
+header {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(
+    135deg,
+    #eee0ff,
+    #f9edff,
+    #e8e2ff
+  );
+  border-bottom: 3px solid #e4d3f7;
+}
+
+header h1 {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  color: #70449b;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+header p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 20px;
+  color: #655474;
+}
+
+/* Основное содержимое */
+
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section {
+  margin-bottom: 25px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #eadcf7;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(112, 68, 155, 0.08);
+}
+
+section h2 {
+  margin-top: 0;
+  color: #784ca3;
+  font-size: 27px;
+}
+
+section p {
+  font-size: 17px;
+}
+
+/* Нижняя часть сайта */
+
+footer {
+  padding: 25px 20px;
+  text-align: center;
+  background: #eee3fa;
+  color: #6b5481;
+}
+
+/* Отображение на телефонах */
+
+@media (max-width: 600px) {
+  header {
+    padding: 45px 20px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  header p {
+    font-size: 17px;
+  }
+
+  main {
+    margin: 25px auto;
+    padding: 0 14px;
+  }
+
+  section {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  section h2 {
+    font-size: 23px;
+  }
+
+  section p {
+    font-size: 16px;
+  }
+}
