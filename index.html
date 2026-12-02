@@ -399,142 +399,131 @@
       </details>
 
       
+
 <details name="diphtheria-topics" class="topic-card">
-  <summary>Календарь прививок против дифтерии</summary>
+  <summary>Мой календарь прививок</summary>
 
   <div class="topic-content">
 
     <p>
-      Основная защита от дифтерии — своевременная вакцинация
-      и ревакцинации в установленные сроки.
+      Отмечайте даты фактически проведённых прививок.
+      Календарь поможет сохранить информацию о вакцинации
+      и не забыть о следующих этапах.
     </p>
 
-    <p>
-      Ниже вы можете заполнить даты фактически проведённых
-      прививок ребёнка. Возраст указан по Национальному
-      календарю профилактических прививок РФ.
+    <p class="calendar-note">
+      Возрастные сроки приведены по Национальному календарю
+      профилактических прививок РФ. Это справочная информация,
+      а не индивидуальное назначение.
     </p>
 
-    <div class="calendar-table-wrap">
+    <div class="vaccine-planner">
 
-      <table class="vaccine-calendar">
+      <div class="planner-progress">
+        <div class="planner-progress-header">
+          <strong>Заполнение календаря</strong>
+          <span id="vaccine-progress-text">0 из 7</span>
+        </div>
 
-        <thead>
-          <tr>
-            <th>Прививка</th>
-            <th>Возраст</th>
-            <th>Дата</th>
-          </tr>
-        </thead>
+        <div class="progress-track">
+          <div id="vaccine-progress-bar"></div>
+        </div>
+      </div>
 
-        <tbody>
+      <div class="planner-group">
 
-          <tr>
-            <td>1-я вакцинация</td>
-            <td>3 месяца</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="dose1"
-                aria-label="Дата первой вакцинации"
-              >
-            </td>
-          </tr>
+        <h3>Первичная вакцинация</h3>
 
-          <tr>
-            <td>2-я вакцинация</td>
-            <td>4,5 месяца</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="dose2"
-                aria-label="Дата второй вакцинации"
-              >
-            </td>
-          </tr>
+        <label class="vaccine-entry">
+          <span>
+            <strong>1-я доза</strong>
+            <small>В возрасте 3 месяцев</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="dose1">
+        </label>
 
-          <tr>
-            <td>3-я вакцинация</td>
-            <td>6 месяцев</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="dose3"
-                aria-label="Дата третьей вакцинации"
-              >
-            </td>
-          </tr>
+        <label class="vaccine-entry">
+          <span>
+            <strong>2-я доза</strong>
+            <small>В возрасте 4,5 месяца</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="dose2">
+        </label>
 
-          <tr>
-            <td>1-я ревакцинация</td>
-            <td>18 месяцев</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="revacc1"
-                aria-label="Дата первой ревакцинации"
-              >
-            </td>
-          </tr>
+        <label class="vaccine-entry">
+          <span>
+            <strong>3-я доза</strong>
+            <small>В возрасте 6 месяцев</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="dose3">
+        </label>
 
-          <tr>
-            <td>2-я ревакцинация</td>
-            <td>6–7 лет</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="revacc2"
-                aria-label="Дата второй ревакцинации"
-              >
-            </td>
-          </tr>
+      </div>
 
-          <tr>
-            <td>3-я ревакцинация</td>
-            <td>14 лет</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="revacc3"
-                aria-label="Дата третьей ревакцинации"
-              >
-            </td>
-          </tr>
+      <div class="planner-group">
 
-          <tr>
-            <td>Ревакцинация взрослого</td>
-            <td>Каждые 10 лет</td>
-            <td>
-              <input
-                type="date"
-                class="vaccine-date"
-                data-key="adult"
-                aria-label="Дата ревакцинации взрослого"
-              >
-            </td>
-          </tr>
+        <h3>Ревакцинация в детстве</h3>
 
-        </tbody>
+        <label class="vaccine-entry">
+          <span>
+            <strong>1-я ревакцинация</strong>
+            <small>В возрасте 18 месяцев</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="revacc1">
+        </label>
 
-      </table>
+        <label class="vaccine-entry">
+          <span>
+            <strong>2-я ревакцинация</strong>
+            <small>В возрасте 6–7 лет</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="revacc2">
+        </label>
+
+        <label class="vaccine-entry">
+          <span>
+            <strong>3-я ревакцинация</strong>
+            <small>В возрасте 14 лет</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="revacc3">
+        </label>
+
+      </div>
+
+      <div class="planner-group">
+
+        <h3>Ревакцинация во взрослом возрасте</h3>
+
+        <label class="vaccine-entry">
+          <span>
+            <strong>Последняя ревакцинация</strong>
+            <small>Дата последней прививки против дифтерии и столбняка</small>
+          </span>
+          <input type="date" class="vaccine-date" data-key="adult">
+        </label>
+
+        <p class="calendar-note">
+          Взрослым ревакцинация проводится каждые 10 лет
+          от последней ревакцинации.
+        </p>
+
+      </div>
+
+      <button type="button" id="clear-vaccine-dates" class="clear-dates">
+        Очистить все даты
+      </button>
+
+      <p class="calendar-note">
+        Даты сохраняются автоматически только в этом браузере
+        на этом устройстве. Они не передаются на сервер.
+      </p>
 
     </div>
 
-    <p class="calendar-note">
-      Если сроки вакцинации были пропущены или сведения
-      о прививках отсутствуют, обратитесь к педиатру.
-      Индивидуальную схему вакцинации определяет врач.
-    </p>
-
-    <p class="calendar-note">
-      Даты в таблице можно заполнить вручную.
-      Они сохраняются в браузере на этом устройстве.
+    <p class="important-note">
+      Если сроки вакцинации пропущены или сведения о прививках
+      отсутствуют, обратитесь к педиатру. Не нужно самостоятельно
+      начинать курс заново: дальнейшую схему определяет врач.
     </p>
 
   </div>
