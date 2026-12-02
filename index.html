@@ -610,22 +610,67 @@
   </footer>
 
 
+
 <script>
   const vaccineInputs = document.querySelectorAll(".vaccine-date");
+  const progressText = document.getElementById("vaccine-progress-text");
+  const progressBar = document.getElementById("vaccine-progress-bar");
+  const clearButton = document.getElementById("clear-vaccine-dates");
 
+  const storagePrefix = "diphtheria-vaccine-";
+
+  // Загружаем ранее сохранённые даты
   vaccineInputs.forEach((input) => {
-    const storageKey = "diphtheria-vaccine-" + input.dataset.key;
-
+    const storageKey = storagePrefix + input.dataset.key;
     const savedDate = localStorage.getItem(storageKey);
 
     if (savedDate) {
       input.value = savedDate;
     }
 
+    // Сохраняем дату после выбора
     input.addEventListener("change", () => {
-      localStorage.setItem(storageKey, input.value);
+      if (input.value) {
+        localStorage.setItem(storageKey, input.value);
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+
+      updateProgress();
     });
   });
+
+  // Обновляем индикатор заполнения
+  function updateProgress() {
+    const completed = [...vaccineInputs].filter(
+      (input) => input.value !== ""
+    ).length;
+
+    const total = vaccineInputs.length;
+    const percentage = (completed / total) * 100;
+
+    progressText.textContent = `${completed} из ${total}`;
+    progressBar.style.width = `${percentage}%`;
+  }
+
+  // Очищаем все даты
+  clearButton.addEventListener("click", () => {
+    const confirmed = confirm(
+      "Вы действительно хотите удалить все сохранённые даты прививок?"
+    );
+
+    if (!confirmed) return;
+
+    vaccineInputs.forEach((input) => {
+      localStorage.removeItem(storagePrefix + input.dataset.key);
+      input.value = "";
+    });
+
+    updateProgress();
+  });
+
+  // Показываем актуальное состояние календаря при загрузке
+  updateProgress();
 </script>
 </body>
 </html>
